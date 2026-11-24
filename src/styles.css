@@ -190,3 +190,8 @@
 @media (prefers-reduced-motion:reduce) { html {scroll-behavior:auto;} *,*::before,*::after {animation:none!important; transition:none!important;} .reveal {opacity:1;transform:none;} }
 
 @media (min-width:601px) and (max-width:800px) { .hero-image {object-fit:contain; background:var(--hero-ground);} .hero-content {max-width:600px;} .hero {height:800px;} .hero-title {font-size:47px;} }
+
+.results-gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:38px 28px; margin-top:65px; }
+.gallery-result { min-width:0; margin:0; }
+@media (max-width:1100px) { .results-gallery {grid-template-columns:repeat(2,minmax(0,1fr)); gap:30px 24px;} }
+@media (max-width:600px) { .results-gallery {grid-template-columns:minmax(0,1fr); gap:30px; margin-top:35px;} }
