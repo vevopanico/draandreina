@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep the institutional experience on the index route with section anchors; this is a single-page appointment journey.
+- Store contact values and outbound links in a browser-safe shared module and test them; appointment links must remain consistent throughout the page.
+- Store supplied media as asset pointers and use an accessible image dialog; original patient images must remain intact.
+- Keep editorial styling and component variants in the global design system; page code uses semantic classes.

@@ -1,0 +1,18 @@
+import { describe, expect, it } from "vitest";
+import { clinic, directionsUrl, mapUrl, whatsappUrl } from "@/lib/clinic";
+
+describe("Clinic contact", () => {
+  it("directs appointments to the provided WhatsApp number and message", () => {
+    const url = new URL(whatsappUrl());
+    expect(url.origin + url.pathname).toBe("https://wa.me/5566999221437");
+    expect(url.searchParams.get("text")).toBe("Olá, gostaria de agendar uma avaliação com a Dra. Andreina Dawila.");
+  });
+  it.each(["Estética Dental", "Harmonização Facial", "Planejamento Full Face"])("personalizes the interest message for %s", (treatment) => {
+    expect(new URL(whatsappUrl(treatment)).searchParams.get("text")).toBe(`Olá, tenho interesse em ${treatment} e gostaria de agendar uma avaliação com a Dra. Andreina Dawila.`);
+  });
+  it("uses the supplied address for both map and directions", () => {
+    expect(clinic.address).toBe("R. das Caviúnas, 1884 - St. Comercial, Sinop - MT, 78550-099.");
+    expect(new URL(directionsUrl).searchParams.get("destination")).toBe(clinic.address);
+    expect(new URL(mapUrl).searchParams.get("q")).toBe(clinic.address);
+  });
+});
