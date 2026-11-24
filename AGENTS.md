@@ -33,3 +33,5 @@ use the editor.
 - Store contact values and outbound links in a browser-safe shared module and test them; appointment links must remain consistent throughout the page.
 - Store supplied media as asset pointers and use an accessible image dialog; original patient images must remain intact.
 - Keep editorial styling and component variants in the global design system; page code uses semantic classes.
+- Use responsive optimized derivatives only for professional portraits, preserving originals; patient comparisons remain untouched.
+- Keep the mobile portrait composition and sequential motion in the global stylesheet, with reduced-motion fallbacks; short viewports must retain the appointment action.

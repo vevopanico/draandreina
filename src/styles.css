@@ -47,6 +47,7 @@
   --hero-ground: oklch(0.824 0.013 87);
   --overlay: oklch(0.2 0.014 55 / 90%);
   --whatsapp: oklch(0.44 0.05 152);
+  --mobile-hero-scrim: linear-gradient(to bottom, transparent 28%, color-mix(in oklab, var(--background) 40%, transparent) 47%, color-mix(in oklab, var(--background) 94%, transparent) 68%, var(--background) 96%);
   --header-shadow: 0 1px 0 color-mix(in oklab, var(--foreground) 12%, transparent);
 }
 @layer base {
@@ -195,3 +196,99 @@
 .gallery-result { min-width:0; margin:0; }
 @media (max-width:1100px) { .results-gallery {grid-template-columns:repeat(2,minmax(0,1fr)); gap:30px 24px;} }
 @media (max-width:600px) { .results-gallery {grid-template-columns:minmax(0,1fr); gap:30px; margin-top:35px;} }
+
+/* Smartphone composition: portrait and copy form one editorial frame. */
+@media (max-width:800px) {
+  html { scroll-padding-top:80px; }
+  .header-inner { height:68px; gap:12px; }
+  .brand { gap:10px; }
+  .brand-name { font-size:22px; }
+  .brand-sub { font-size:7px; line-height:1.5; max-width:245px; }
+  .monogram { font-size:30px; padding-right:10px; }
+  .mobile-menu-button { height:44px; width:44px; }
+  .mobile-nav { top:68px; gap:4px; max-height:calc(100svh - 68px); overflow:auto; }
+  .mobile-nav > a:not(.editorial-button) { display:flex; align-items:center; min-height:48px; border-bottom:1px solid var(--border); }
+  .mobile-nav .editorial-button { margin-top:18px; color:var(--primary-foreground); }
+  .hero { height:calc(100svh - 32px); min-height:650px; max-height:900px; background:var(--hero-ground); }
+  .hero-image { inset:68px 0 0; height:calc(100% - 68px); object-fit:cover; object-position:center top; animation:mobile-photo-reveal .8s ease-out both; }
+  .hero::after { content:''; position:absolute; inset:68px 0 0; background:var(--mobile-hero-scrim); pointer-events:none; }
+  .hero-inner { z-index:1; align-items:end; padding-bottom:30px; }
+  .hero-content { animation:none; max-width:480px; }
+  .hero-content .eyebrow { font-size:10px; line-height:1.6; max-width:310px; animation:enter .55s .1s both; }
+  .hero-title { font-size:clamp(38px,2.625rem,44px); line-height:1.02; margin:16px 0; text-wrap:balance; animation:enter .6s .18s both; }
+  .hero-title em { color:var(--accent); }
+  .hero-content > p { font-size:13px; line-height:1.75; max-width:360px; margin-bottom:20px; animation:enter .55s .3s both; }
+  .hero-actions { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:15px; align-items:center; animation:enter .55s .42s both; }
+  .hero-actions .editorial-button { height:48px; padding:0 14px; font-size:12px; }
+  .hero-actions .quiet-button { height:48px; font-size:11px; }
+  .intro-line { padding:25px 24px; font-size:24px; line-height:1.4; }
+  .section { padding-block:76px; }
+  .section-title { font-size:clamp(36px,2.625rem,46px); text-wrap:balance; }
+  .body-copy,.treatment-row .body-copy,.contact-line { font-size:14px; line-height:1.85; }
+  .eyebrow { font-size:11px; }
+  .editorial-button,.ivory-button { min-height:48px; font-size:12px; }
+  .quiet-button { min-height:44px; font-size:12px; }
+  .treatment-list { font-size:12px; line-height:1.65; gap:15px; }
+  .treatment-row { padding-block:34px; }
+  .care-item p { font-size:13px; line-height:1.8; }
+  .result-caption { font-size:10px; line-height:1.7; gap:12px; }
+  .disclaimer { font-size:12px; line-height:1.8; }
+  .about-photo-wrap { max-width:100%; }
+  .about-photo { height:auto; aspect-ratio:4 / 5; object-position:center 38%; }
+  .appointment-photo { height:auto; aspect-ratio:4 / 5; }
+  .review-image { aspect-ratio:.65; }
+  .feedback-grid { grid-auto-columns:92%; scroll-padding-inline:0; }
+  .review-frame .expand-icon,.expand-icon { height:44px; width:44px; right:12px; bottom:12px; }
+  .floating-contact { visibility:hidden; opacity:0; pointer-events:none; bottom:max(14px,env(safe-area-inset-bottom)); width:44px; height:44px; }
+  .floating-contact.quick-contact-visible { visibility:visible; opacity:1; pointer-events:auto; }
+  .footer { padding-bottom:72px; }
+  .footer-address { font-size:13px; }
+  .footer-nav a { display:flex; align-items:center; min-height:44px; font-size:12px; }
+  .footer-bottom { font-size:11px; }
+  .location-actions { gap:22px; }
+  .reveal { transition-duration:.55s; transform:translateY(20px); }
+  .reveal.visible { transform:translateY(0); }
+  .about-photo,.appointment-photo { transition:opacity .55s; }
+}
+@media (min-width:601px) and (max-width:800px) {
+  .hero { min-height:800px; }
+  .hero-image { object-fit:cover; object-position:center 22%; }
+  .hero-content { max-width:550px; }
+  .hero-title { font-size:52px; }
+  .hero-actions { width:390px; }
+  .about-grid { grid-template-columns:1fr 1fr; gap:34px; }
+  .care-grid { gap:40px; }
+  .feedback-grid { grid-auto-columns:56%; }
+}
+@media (max-width:800px) and (max-height:650px) {
+  .hero { min-height:490px; height:calc(100svh - 20px); }
+  .hero-image { height:225px; object-fit:contain; object-position:right top; }
+  .hero-inner { padding-bottom:18px; }
+  .hero-title { font-size:30px; margin:10px 0; }
+  .hero-content .eyebrow { font-size:9px; }
+  .hero-content > p { font-size:12px; line-height:1.6; margin-bottom:12px; }
+  .hero-actions .editorial-button,.hero-actions .quiet-button { height:44px; }
+}
+@media (max-width:374px) {
+  .brand-name { font-size:20px; }
+  .brand-sub { font-size:6px; }
+  .hero-actions { gap:12px; }
+  .hero-actions .editorial-button { font-size:11px; padding-inline:12px; }
+  .hero-actions .quiet-button { font-size:10px; }
+  .treatment-list { grid-template-columns:1fr; }
+}
+@keyframes mobile-photo-reveal { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+@media (prefers-reduced-motion:reduce) {
+  .hero-image,.hero-content,.hero-content .eyebrow,.hero-title,.hero-content > p,.hero-actions { animation:none!important; }
+  .reveal { transform:none; opacity:1; }
+}
+
+.mobile-header-contact { display:none; }
+@media (max-width:800px) {
+ .header-inner { grid-template-columns:minmax(0,1fr) auto auto; gap:8px; }
+ .mobile-header-contact { display:inline-flex; width:44px; height:44px; color:var(--whatsapp); }
+ .header-inner .monogram { display:none; }
+ .header-inner .brand-name { font-size:20px; }
+ .header-inner .brand-sub { font-size:6px; }
+ .floating-contact,.floating-contact.quick-contact-visible { display:none; }
+}

@@ -5,7 +5,8 @@ import { ArrowUpRight, ArrowDown, Menu, X, MapPin, Phone, Expand, MessageCircle 
 import { Button } from '@/components/ui/button';
 import { clinic, whatsappUrl, directionsUrl, mapUrl } from '@/lib/clinic';
 import hero from '@/assets/andreina-editorial.jpg.asset.json';
-import portrait from '@/assets/portrait.jpg.asset.json';
+import mobile640 from '@/assets/andreina-mobile-640.webp.asset.json';
+import mobile960 from '@/assets/andreina-mobile-960.webp.asset.json';
 import about from '@/assets/about.jpg.asset.json';
 import result from '@/assets/result.jpg.asset.json';
 import result2 from '@/assets/result2.jpg.asset.json';
@@ -64,9 +65,14 @@ function AppointmentLink({ label = 'Agendar avaliação', treatment, light = fal
 function Index() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [quickContact, setQuickContact] = useState(false);
   const [enlarged, setEnlarged] = useState<EnlargedImage | null>(null);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 65);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 65);
+      const heroHeight = document.getElementById('inicio')?.offsetHeight ?? 800;
+      setQuickContact(window.scrollY > heroHeight - 80);
+    };
     onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
@@ -76,12 +82,12 @@ function Index() {
   }, []);
   return <>
     <header className={`site-header ${scrolled ? 'is-scrolled' : ''} ${menuOpen ? 'menu-open' : ''}`}>
-      <div className="shell header-inner"><Brand /><nav className="desktop-nav" aria-label="Navegação principal">{nav.map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}<AppointmentLink /></nav><Button variant="ghost" size="icon" className="mobile-menu-button" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menuOpen} aria-controls="mobile-nav" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button></div>
+      <div className="shell header-inner"><Brand /><Button asChild variant="ghost" size="icon" className="mobile-header-contact"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" aria-label="Contato rápido pelo WhatsApp"><MessageCircle /></a></Button><nav className="desktop-nav" aria-label="Navegação principal">{nav.map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}<AppointmentLink /></nav><Button variant="ghost" size="icon" className="mobile-menu-button" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menuOpen} aria-controls="mobile-nav" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button></div>
       {menuOpen && <nav id="mobile-nav" className="mobile-nav" aria-label="Navegação no celular">{nav.map(([label, id]) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>{label}</a>)}<AppointmentLink /></nav>}
     </header>
     <main>
       <section id="inicio" className="hero" aria-label="Dra. Andreina Dawila">
-        <picture><source media="(max-width:800px)" srcSet={portrait.url} /><img src={hero.url} alt="Dra. Andreina Dawila" className="hero-image" fetchPriority="high" /></picture>
+        <picture><source media="(max-width:800px)" srcSet={`${mobile640.url} 640w, ${mobile960.url} 960w`} sizes="(max-width:600px) 100vw, 800px" /><img src={hero.url} alt="Dra. Andreina Dawila" className="hero-image" fetchPriority="high" /></picture>
         <div className="shell hero-inner"><div className="hero-content"><span className="eyebrow">Odontologia estética & harmonização facial</span><h1 className="hero-title">A beleza está<br className="desktop-break" /> nos detalhes.<br /><em>A harmonia está<br className="desktop-break" /> no equilíbrio.</em></h1><p>Cuidados estéticos personalizados que valorizam a naturalidade, respeitam suas características e destacam a sua beleza.</p><div className="hero-actions"><AppointmentLink /><Button variant="quiet" asChild><a href="#tratamentos">Conhecer tratamentos<ArrowUpRight /></a></Button></div><span className="hero-signature">Dra. Andreina Dawila</span></div></div>
         <div className="shell hero-bottom"><span>Cuidado individual. Beleza natural.</span><a href="#sobre">Conheça a Dra. Andreina<ArrowDown size={14} /></a><span>Sinop · Mato Grosso</span></div>
       </section>
@@ -95,7 +101,7 @@ function Index() {
       <section id="contato" className="section"><div className="shell location-grid"><div className="location-copy reveal"><span className="eyebrow">Encontre-nos</span><h2 className="section-title">Estamos esperando<br /><em>por você.</em></h2><div className="contact-line"><MapPin /><div><strong>{clinic.name}</strong><br />{clinic.address}</div></div><div className="contact-line"><Phone /><a href={`tel:+${clinic.phone}`}>{clinic.displayPhone}</a></div><div className="location-actions"><Button asChild variant="editorial"><a href={directionsUrl} target="_blank" rel="noopener noreferrer">Como chegar<ArrowUpRight /></a></Button><Button asChild variant="quiet"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">WhatsApp<ArrowUpRight /></a></Button></div></div><iframe className="location-map" title="Localização da Dra. Andreina Dawila em Sinop" src={mapUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /></div></section>
     </main>
     <footer className="footer"><div className="shell"><div className="footer-top"><Brand /><p className="footer-address">{clinic.address}<br /><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">{clinic.displayPhone}</a></p><nav className="footer-nav" aria-label="Navegação do rodapé">{nav.map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav></div><div className="footer-bottom"><span>© 2026 Dra. Andreina Dawila. Todos os direitos reservados.</span><span>Odontologia Estética & Harmonização Facial</span></div></div></footer>
-    <Button asChild className="floating-contact" variant="ghost"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" aria-label="Agendar pelo WhatsApp" title="Agendar pelo WhatsApp"><MessageCircle /></a></Button>
+    <Button asChild className={`floating-contact ${quickContact && !enlarged && !menuOpen ? 'quick-contact-visible' : ''}`} variant="ghost"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" aria-label="Agendar pelo WhatsApp" title="Agendar pelo WhatsApp"><MessageCircle /></a></Button>
     <Dialog.Root open={enlarged !== null} onOpenChange={open => { if (!open) setEnlarged(null); }}><Dialog.Portal><Dialog.Overlay className="lightbox-overlay" /><Dialog.Content className="lightbox-content" aria-describedby={undefined}><Dialog.Title className="lightbox-title">{enlarged?.title}</Dialog.Title>{enlarged && <img src={enlarged.url} alt={enlarged.title} className="lightbox-image" />}<Dialog.Close asChild><Button variant="ghost" size="icon" className="lightbox-close" aria-label="Fechar imagem"><X /></Button></Dialog.Close></Dialog.Content></Dialog.Portal></Dialog.Root>
   </>;
 }
