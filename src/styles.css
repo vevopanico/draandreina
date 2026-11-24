@@ -139,7 +139,7 @@
 .feedback-heading { max-width:690px; margin:auto; text-align:center; }
 .feedback-heading .eyebrow { justify-content:center; }
 .feedback-heading .section-title { margin:24px 0; }
-.feedback-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; margin-top:50px; }
+.feedback-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; margin-top:50px; }
 .review-frame { position:relative; }
 .review-image { display:block; width:100%; aspect-ratio: .84; object-fit:cover; object-position:top; transition:transform .6s; }
 .review-frame .expand-icon { width:26px; height:26px; bottom:12px; right:12px; }

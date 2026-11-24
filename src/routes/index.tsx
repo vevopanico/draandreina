@@ -24,6 +24,7 @@ import review1 from '@/assets/review1.jpg.asset.json';
 import review2 from '@/assets/review2.jpg.asset.json';
 import review3 from '@/assets/review3.jpg.asset.json';
 import review4 from '@/assets/review4.jpg.asset.json';
+import review5 from '@/assets/review5.jpg.asset.json';
 
 const pageDescription = 'Odontologia estética, harmonização facial e planejamento estético personalizado com a Dra. Andreina Dawila em Sinop, MT. Agende sua avaliação.';
 export const Route = createFileRoute('/')({
@@ -50,7 +51,7 @@ const care = [
   ['Valorização da naturalidade', 'A proposta é buscar equilíbrio e harmonia, respeitando os traços individuais.'],
   ['Atenção aos detalhes', 'Uma experiência pautada pelo cuidado, atenção e planejamento.'],
 ];
-const reviews = [review1, review2, review3, review4];
+const reviews = [review1, review2, review3, review4, review5];
 const additionalResults = [result2, result3, result4, result5, result6, result7, result8, result9, result10, result11];
 type EnlargedImage = { url: string; title: string };
 
