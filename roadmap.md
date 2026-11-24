@@ -6,3 +6,6 @@
 - [x] Adicionar a quinta avaliação sem duplicar as quatro anteriores e verificar sua ampliação.
 - [x] Redesenhar a primeira tela mobile com foto ampla, composição integrada e animações sequenciais.
 - [x] Melhorar leitura, áreas de toque e carregamento mobile; testar 360, 375, 390, 393, 430px e tablet.
+- [ ] Remodelar com luxo discreto, mantendo conteúdo, contatos, fotos e sequência.
+- [ ] Integrar carrosséis, lightbox com navegação, expansão de resultados e contato fixo contextual.
+- [ ] Verificar larguras solicitadas, menu, galeria, contatos e movimento reduzido.

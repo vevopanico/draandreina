@@ -31,7 +31,8 @@ use the editor.
 
 - Keep the institutional experience on the index route with section anchors; this is a single-page appointment journey.
 - Store contact values and outbound links in a browser-safe shared module and test them; appointment links must remain consistent throughout the page.
-- Store supplied media as asset pointers and use an accessible image dialog; original patient images must remain intact.
+- Store supplied media as asset pointers and use Yet Another React Lightbox for accessible image navigation; original patient images must remain intact.
 - Keep editorial styling and component variants in the global design system; page code uses semantic classes.
-- Use responsive optimized derivatives only for professional portraits, preserving originals; patient comparisons remain untouched.
-- Keep the mobile portrait composition and sequential motion in the global stylesheet, with reduced-motion fallbacks; short viewports must retain the appointment action.
+- Use existing original media without new conversion or srcset; reserve aspect ratios and apply lazy loading outside the hero to prevent layout shifts.
+- Keep composition in global semantic CSS and use shared Framer Motion primitives with reduced-motion support; short viewports retain the appointment action.
+- Use Embla for touch carousels and a shared gallery module for result expansion; this avoids custom gesture and gallery engines.
