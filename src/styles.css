@@ -164,3 +164,4 @@
 @media (prefers-reduced-motion:reduce) {
  html {scroll-behavior:auto;} *,*::before,*::after {animation:none!important;transition:none!important;} .hero-media,.hero-image {transform:none!important;}
 }
+.site-header:not(.is-scrolled):not(.menu-open)::before {content:'';position:absolute;inset:0 0 -24px;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,color-mix(in oklab,var(--background) 82%,transparent),transparent);}
