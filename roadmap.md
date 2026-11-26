@@ -9,3 +9,5 @@
 - [x] Remodelar com luxo discreto, mantendo conteúdo, contatos, fotos e sequência.
 - [x] Integrar carrosséis, lightbox com navegação, expansão de resultados e contato fixo contextual.
 - [x] Verificar larguras solicitadas, menu, galeria, contatos e movimento reduzido.
+- [x] Transcrever as cinco avaliações originais e adaptar os depoimentos ao site de referência.
+- [x] Verificar leitura completa e navegação dos depoimentos em celular e desktop.

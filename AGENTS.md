@@ -36,3 +36,4 @@ use the editor.
 - Use existing original media without new conversion or srcset; reserve aspect ratios and apply lazy loading outside the hero to prevent layout shifts.
 - Keep composition in global semantic CSS and use shared Framer Motion primitives with reduced-motion support; short viewports retain the appointment action.
 - Use Embla for touch carousels and a shared gallery module for result expansion; this avoids custom gesture and gallery engines.
+- Keep transcribed testimonials in a browser-safe data module linked to original screenshots; the text carousel and original-image viewer must share the same ordering to preserve attribution.
