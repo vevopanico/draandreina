@@ -1,12 +1,12 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import Lightbox from 'yet-another-react-lightbox';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Reveal, HeroPhoto, TitleLine, editorialEase } from '@/components/editorial-motion';
+import { useReducedMotion } from 'framer-motion';
+import { Reveal, HeroPhoto, TitleLine } from '@/components/editorial-motion';
 import { ResultsGallery, type GalleryImage } from '@/components/clinic-gallery';
 import { TestimonialsCarousel } from '@/components/testimonials-carousel';
 import { testimonials } from '@/lib/testimonials';
-import { ArrowUpRight, Menu, X, MapPin, Phone, Expand, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, MapPin, Phone, Expand, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { clinic, whatsappUrl, directionsUrl, mapUrl } from '@/lib/clinic';
 import hero from '@/assets/andreina-editorial.jpg.asset.json';
@@ -61,46 +61,22 @@ function AppointmentLink({ label = 'Agendar avaliação', treatment, light = fal
   return <Button asChild variant={light ? 'ivory' : 'editorial'}><a href={whatsappUrl(treatment)} target="_blank" rel="noopener noreferrer">{label}<ArrowUpRight /></a></Button>;
 }
 function Index() {
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
   const [quickContact, setQuickContact] = useState(false);
-  const [mobileContact, setMobileContact] = useState(false);
   const [lightbox, setLightbox] = useState<{ images: GalleryImage[]; index: number } | null>(null);
   const reduced = useReducedMotion();
   const openResult = (index: number) => setLightbox({ images: resultImages, index });
   const openReview = (index: number) => setLightbox({ images: reviewImages, index });
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 40);
-      setQuickContact(window.scrollY > 400);
-      const heroRect = document.getElementById('inicio')?.getBoundingClientRect();
-      const blocked = ['agendamento', 'contato'].some(id => {
-        const rect = document.getElementById(id)?.getBoundingClientRect();
-        return rect && rect.top < window.innerHeight && rect.bottom > 0;
-      });
-      setMobileContact(Boolean(heroRect && heroRect.bottom <= 0 && !blocked));
-    };
+    const onScroll = () => setQuickContact(window.scrollY > 400);
     onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); };
   }, []);
-  useEffect(() => {
-    if (!menuOpen) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') setMenuOpen(false); };
-    window.addEventListener('keydown', onKey);
-    return () => { document.body.style.overflow = previous; window.removeEventListener('keydown', onKey); };
-  }, [menuOpen]);
   return <>
-    <header className={`site-header ${scrolled ? 'is-scrolled' : ''} ${menuOpen ? 'menu-open' : ''}`}>
-      <div className="shell header-inner"><Brand /><Button asChild variant="ghost" size="icon" className="mobile-header-contact"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" aria-label="Contato rápido pelo WhatsApp"><MessageCircle /></a></Button><nav className="desktop-nav" aria-label="Navegação principal">{nav.map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}<AppointmentLink /></nav><Button variant="ghost" size="icon" className="mobile-menu-button" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menuOpen} aria-controls="mobile-nav" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button></div>
-      <AnimatePresence>{menuOpen && <motion.nav id="mobile-nav" className="mobile-nav" aria-label="Navegação no celular" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : 0.4 }}>{nav.map(([label, id], index) => <motion.a key={id} href={`#${id}`} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduced ? 0 : 0.6, delay: reduced ? 0 : index * 0.1, ease: editorialEase }} onClick={() => setMenuOpen(false)}>{label}</motion.a>)}<AppointmentLink /></motion.nav>}</AnimatePresence>
-    </header>
     <main>
       <section id="inicio" className="hero" aria-label="Dra. Andreina Dawila">
         <HeroPhoto src={hero.url} />
-        <div className="shell hero-inner"><div className="hero-content"><p className="hero-specialty">Odontologia estética & harmonização facial</p><h1 className="hero-title"><TitleLine delay={0.2}>A beleza está nos detalhes.</TitleLine><TitleLine delay={0.3}>A harmonia está no equilíbrio.</TitleLine></h1><p>Cuidados estéticos personalizados que valorizam a naturalidade, respeitam suas características e destacam a sua beleza.</p><div className="hero-actions"><AppointmentLink /></div></div></div>
+        <div className="shell hero-inner"><div className="hero-content"><p className="hero-name">Dra. Andreina Dawila</p><p className="hero-specialty">Odontologia estética & harmonização facial</p><h1 className="hero-title"><TitleLine delay={0.2}>A beleza está nos detalhes.</TitleLine><TitleLine delay={0.3}>A harmonia está no equilíbrio.</TitleLine></h1><p>Cuidados estéticos personalizados que valorizam a naturalidade, respeitam suas características e destacam a sua beleza.</p><div className="hero-actions"><AppointmentLink /></div></div></div>
         
       </section>
       
@@ -113,8 +89,7 @@ function Index() {
       <section id="contato" className="section"><div className="shell location-grid"><Reveal className="location-copy"><h2 className="section-title">Estamos esperando por você.</h2><div className="contact-line"><MapPin /><div><strong>{clinic.name}</strong><br />{clinic.address}</div></div><div className="contact-line"><Phone /><a href={`tel:+${clinic.phone}`}>{clinic.displayPhone}</a></div><div className="location-actions"><Button asChild variant="editorial"><a href={directionsUrl} target="_blank" rel="noopener noreferrer">Como chegar<ArrowUpRight /></a></Button><Button asChild variant="quiet"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">WhatsApp<ArrowUpRight /></a></Button></div></Reveal><iframe className="location-map" title="Localização da Dra. Andreina Dawila em Sinop" src={mapUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /></div></section>
     </main>
     <footer className="footer"><div className="shell"><div className="footer-top"><Brand /><p className="footer-address">{clinic.address}<br /><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">{clinic.displayPhone}</a></p><nav className="footer-nav" aria-label="Navegação do rodapé">{nav.map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav></div><div className="footer-bottom"><span>© 2026 Dra. Andreina Dawila. Todos os direitos reservados.</span><span>Odontologia Estética & Harmonização Facial</span></div></div></footer>
-    <Button asChild className={`floating-contact ${quickContact && !lightbox && !menuOpen ? 'quick-contact-visible' : ''}`} variant="ghost"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" aria-label="Agendar pelo WhatsApp" title="Agendar pelo WhatsApp"><MessageCircle /></a></Button>
-    <div className={`mobile-contact-bar ${mobileContact && !lightbox && !menuOpen ? 'quick-contact-visible' : ''}`}><AppointmentLink /></div>
+    <Button asChild className={`floating-contact ${quickContact && !lightbox ? 'quick-contact-visible' : ''}`} variant="ghost"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" aria-label="Agendar pelo WhatsApp" title="Agendar pelo WhatsApp"><MessageCircle /></a></Button>
     <Lightbox open={lightbox !== null} close={() => setLightbox(null)} index={lightbox?.index ?? 0} slides={lightbox?.images ?? []} animation={{ fade: reduced ? 0 : 350, swipe: reduced ? 0 : 400 }} controller={{ closeOnBackdropClick: true }} carousel={{ finite: true }} render={{ slideFooter: ({ slide }) => <p className="lightbox-title">{String((slide as { title?: string }).title ?? "")}</p> }} on={{ view: ({ index }) => setLightbox(current => current ? { ...current, index } : null) }} />
   </>;
 }
