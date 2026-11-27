@@ -10,7 +10,6 @@ function Testimonial({ review, index, onOpen }: { review: (typeof testimonials)[
     <header className="testimonial-header">
       <span className="testimonial-avatar" aria-hidden="true">{review.initials}</span>
       <div className="testimonial-person"><strong>{review.name}</strong><span>Publicado no Google</span></div>
-      <span className="testimonial-google" aria-label="Google" title="Publicado no Google">G</span>
     </header>
     <div className="testimonial-stars" role="img" aria-label="5 de 5 estrelas">{Array.from({ length: 5 }, (_, i) => <Star key={i} size={17} fill="currentColor" aria-hidden="true" />)}</div>
     <p id={`depoimento-${index}`} className={`testimonial-text ${expanded ? 'testimonial-expanded' : ''}`}>{review.text}</p>

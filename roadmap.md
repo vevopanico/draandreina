@@ -11,5 +11,5 @@
 - [x] Verificar larguras solicitadas, menu, galeria, contatos e movimento reduzido.
 - [x] Transcrever as cinco avaliações originais e adaptar os depoimentos ao site de referência.
 - [x] Verificar leitura completa e navegação dos depoimentos em celular e desktop.
-- [ ] Aplicar escala tipográfica contida, títulos retos e simplificar elementos redundantes.
-- [ ] Verificar composição e controles em celular e desktop.
+- [x] Aplicar escala tipográfica contida, títulos retos e simplificar elementos redundantes.
+- [x] Verificar composição e controles em celular e desktop.

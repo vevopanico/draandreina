@@ -55,7 +55,7 @@ const resultImages: GalleryImage[] = [result, ...additionalResults].map((image, 
 const reviewImages: GalleryImage[] = testimonials.map(review => ({ src: review.source, title: `Avaliação original de ${review.name}`, alt: `Avaliação de ${review.name} no Google` }));
 
 function Brand() {
-  return <a href="#inicio" className="brand" aria-label="Dra. Andreina Dawila — início"><span className="monogram" aria-hidden="true">AD</span><span className="min-w-0"><span className="brand-name">Dra. Andreina Dawila</span><span className="brand-sub">Odontologia estética & harmonização facial</span></span></a>;
+  return <a href="#inicio" className="brand" aria-label="Dra. Andreina Dawila — início"><span className="brand-name">Dra. Andreina Dawila</span></a>;
 }
 function AppointmentLink({ label = 'Agendar avaliação', treatment, light = false }: { label?: string; treatment?: string; light?: boolean }) {
   return <Button asChild variant={light ? 'ivory' : 'editorial'}><a href={whatsappUrl(treatment)} target="_blank" rel="noopener noreferrer">{label}<ArrowUpRight /></a></Button>;
