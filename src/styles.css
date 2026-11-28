@@ -258,3 +258,41 @@
  .testimonials-grid {grid-template-columns:1fr;gap:16px;margin-top:32px;}
 }
 @media (max-width:767px) { .floating-contact {display:flex;right:16px;bottom:max(16px,env(safe-area-inset-bottom));width:52px;height:52px;} }
+
+/* Reference additions preserve the original single-page composition. */
+.journey-section {background:var(--background);}
+.journey-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;padding:0;margin:0;list-style:none;}
+.journey-grid li {min-width:0;border-top:1px solid var(--border);padding-top:32px;}
+.journey-icon {color:var(--accent);margin-bottom:24px;}
+.journey-grid h3 {font-size:var(--type-item);line-height:1.2;}
+.journey-grid p {font-size:var(--type-card);color:var(--muted-foreground);margin:16px 0 0;}
+.interest-section {background:var(--card);}
+.interest-grid,.questions-grid {display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:start;}
+.interest-grid .body-copy,.questions-grid .body-copy {margin:24px 0 0;}
+.interest-form {display:grid;gap:24px;}
+.interest-field {display:grid;gap:10px;min-width:0;}
+.interest-field label {font-size:var(--type-body);font-weight:400;}
+.interest-field label span {font-size:var(--type-card);color:var(--muted-foreground);}
+.interest-control {height:56px;width:100%;background:var(--background);border:1px solid var(--border);border-radius:8px;font-size:var(--type-body);color:var(--foreground);box-shadow:none;}
+.interest-control > span {text-align:left;white-space:normal;line-height:1.4;}
+.interest-form .editorial-button {justify-self:start;}
+.interest-privacy {margin:0;font-size:13px;line-height:1.7;color:var(--muted-foreground);max-width:62ch;}
+.interest-status {margin:0;font-size:var(--type-card);color:var(--muted-foreground);}
+.interest-status a {display:inline-flex;align-items:center;gap:8px;color:var(--accent);border-bottom:1px solid var(--border);}
+.questions-section {border-top:1px solid var(--border);}
+.clinic-questions {border-top:1px solid var(--border);}
+.clinic-question {font-family:var(--font-heading-family);font-size:var(--type-item);font-weight:400;line-height:1.25;gap:24px;min-height:80px;padding-block:24px;}
+.clinic-answer {font-size:var(--type-card);line-height:1.7;color:var(--muted-foreground);padding-bottom:24px;}
+@media (max-width:1023px) {
+ .journey-grid {grid-template-columns:1fr 1fr;gap:40px 32px;}
+ .interest-grid,.questions-grid {gap:40px;}
+}
+@media (max-width:767px) {
+ .journey-grid {grid-template-columns:1fr;gap:32px;}
+ .journey-grid li {padding-top:24px;}
+ .journey-icon {margin-bottom:16px;}
+ .interest-grid,.questions-grid {grid-template-columns:1fr;gap:40px;}
+ .interest-form .editorial-button {width:100%;}
+ .clinic-question {gap:16px;}
+ .interest-status {padding-right:40px;}
+}

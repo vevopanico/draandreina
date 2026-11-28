@@ -37,3 +37,4 @@ use the editor.
 - Keep composition in global semantic CSS and use shared Framer Motion primitives with reduced-motion support; short viewports retain the appointment action.
 - Use Embla for touch carousels and a shared gallery module for result expansion; this avoids custom gesture and gallery engines.
 - Keep transcribed testimonials in a browser-safe data module linked to original screenshots; the text carousel and original-image viewer must share the same ordering to preserve attribution.
+- Keep supplemental appointment sections in a shared presentation module and generate interest messages through the contact module; the form hands off to WhatsApp without storing patient data or confirming bookings.
