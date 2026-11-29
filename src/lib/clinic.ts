@@ -2,6 +2,7 @@ export const clinic = {
   name: "Dra. Andreina Dawila",
   phone: "5566999221437",
   displayPhone: "(66) 99922-1437",
+  instagram: "draandreinadawila",
   address: "R. das Caviúnas, 1884 - St. Comercial, Sinop - MT, 78550-099.",
 };
 
@@ -25,3 +26,4 @@ export function interestWhatsappUrl({ name, treatment, city }: { name: string; t
 
 export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(clinic.address)}`;
 export const mapUrl = `https://maps.google.com/maps?q=${encodeURIComponent(clinic.address)}&output=embed`;
+export const instagramUrl = `https://www.instagram.com/${clinic.instagram}/`;

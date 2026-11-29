@@ -15,4 +15,4 @@
 - [x] Verificar composição e controles em celular e desktop.
 - [x] Acrescentar etapas do atendimento, formulário de interesse e dúvidas frequentes da referência, preservando a estrutura.
 - [x] Verificar o envio ao WhatsApp, dúvidas, imagens e composição em celular, tablet e desktop.
-- [ ] Integrar a seção Instagram — aguardando o perfil oficial solicitado ao usuário.
+- [x] Integrar e verificar a seção Instagram com o perfil oficial @draandreinadawila.

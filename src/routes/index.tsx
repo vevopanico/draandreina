@@ -7,9 +7,9 @@ import { ResultsGallery, type GalleryImage } from '@/components/clinic-gallery';
 import { TestimonialsCarousel } from '@/components/testimonials-carousel';
 import { AppointmentJourney, ClinicQuestions, InterestForm } from '@/components/appointment-journey';
 import { testimonials } from '@/lib/testimonials';
-import { ArrowUpRight, MapPin, Phone, Expand, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, MapPin, Phone, Expand, MessageCircle, Instagram } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { clinic, whatsappUrl, directionsUrl, mapUrl } from '@/lib/clinic';
+import { clinic, whatsappUrl, directionsUrl, mapUrl, instagramUrl } from '@/lib/clinic';
 import hero from '@/assets/andreina-editorial.jpg.asset.json';
 import about from '@/assets/about.jpg.asset.json';
 import result from '@/assets/result.jpg.asset.json';
@@ -91,6 +91,7 @@ function Index() {
       <InterestForm treatments={treatments.flatMap(treatment => [treatment.name, ...treatment.procedures])} />
       <section id="contato" className="section"><div className="shell location-grid"><Reveal className="location-copy"><h2 className="section-title">Estamos esperando por você.</h2><div className="contact-line"><MapPin /><div><strong>{clinic.name}</strong><br />{clinic.address}</div></div><div className="contact-line"><Phone /><a href={`tel:+${clinic.phone}`}>{clinic.displayPhone}</a></div><div className="location-actions"><Button asChild variant="editorial"><a href={directionsUrl} target="_blank" rel="noopener noreferrer">Como chegar<ArrowUpRight /></a></Button><Button asChild variant="quiet"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">WhatsApp<ArrowUpRight /></a></Button></div></Reveal><iframe className="location-map" title="Localização da Dra. Andreina Dawila em Sinop" src={mapUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /></div></section>
       <ClinicQuestions />
+      <section id="instagram" className="section instagram-section" aria-labelledby="instagram-title"><div className="shell instagram-grid"><Reveal className="instagram-photo-wrap"><img src={fullface.url} className="instagram-photo" alt="Dra. Andreina Dawila em fotografia profissional no consultório" loading="lazy" decoding="async" /></Reveal><Reveal className="instagram-copy"><Instagram size={24} strokeWidth={1.25} className="instagram-icon" aria-hidden="true" /><h2 id="instagram-title" className="section-title">Cuidado, rotina e beleza natural.</h2><p className="body-copy">Acompanhe a Dra. Andreina Dawila no Instagram: cuidados estéticos, naturalidade e um olhar atento à beleza individual.</p><Button asChild variant="editorial"><a href={instagramUrl} target="_blank" rel="noopener noreferrer">Seguir @{clinic.instagram}<ArrowUpRight /></a></Button></Reveal></div></section>
     </main>
     <footer className="footer"><div className="shell"><div className="footer-top"><Brand /><p className="footer-address">{clinic.address}<br /><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">{clinic.displayPhone}</a></p><nav className="footer-nav" aria-label="Navegação do rodapé">{nav.map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav></div><div className="footer-bottom"><span>© 2026 Dra. Andreina Dawila. Todos os direitos reservados.</span><span>Odontologia Estética & Harmonização Facial</span></div></div></footer>
     <Button asChild className={`floating-contact ${quickContact && !lightbox ? 'quick-contact-visible' : ''}`} variant="ghost"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" aria-label="Agendar pelo WhatsApp" title="Agendar pelo WhatsApp"><MessageCircle /></a></Button>

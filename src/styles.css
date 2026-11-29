@@ -261,6 +261,11 @@
 
 /* Reference additions preserve the original single-page composition. */
 .journey-section {background:var(--background);}
+.instagram-section {background:var(--card);}
+.instagram-grid {display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:center;}
+.instagram-photo {width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;background:var(--secondary);}
+.instagram-icon {color:var(--accent);margin-bottom:24px;}
+.instagram-copy .body-copy {margin:24px 0 32px;}
 .journey-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;padding:0;margin:0;list-style:none;}
 .journey-grid li {min-width:0;border-top:1px solid var(--border);padding-top:32px;}
 .journey-icon {color:var(--accent);margin-bottom:24px;}
@@ -286,12 +291,15 @@
 @media (max-width:1023px) {
  .journey-grid {grid-template-columns:1fr 1fr;gap:40px 32px;}
  .interest-grid,.questions-grid {gap:40px;}
+ .instagram-grid {gap:40px;}
 }
 @media (max-width:767px) {
  .journey-grid {grid-template-columns:1fr;gap:32px;}
  .journey-grid li {padding-top:24px;}
  .journey-icon {margin-bottom:16px;}
  .interest-grid,.questions-grid {grid-template-columns:1fr;gap:40px;}
+ .instagram-grid {grid-template-columns:1fr;gap:40px;}
+ .instagram-copy .editorial-button {width:100%;}
  .interest-form .editorial-button {width:100%;}
  .clinic-question {gap:16px;}
  .interest-status {padding-right:40px;}

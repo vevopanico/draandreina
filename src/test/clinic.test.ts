@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { clinic, directionsUrl, interestWhatsappUrl, mapUrl, whatsappUrl } from "@/lib/clinic";
+import { clinic, directionsUrl, instagramUrl, interestWhatsappUrl, mapUrl, whatsappUrl } from "@/lib/clinic";
 
 describe("Clinic contact", () => {
+  it("links to the Instagram profile supplied by the clinic", () => {
+    expect(clinic.instagram).toBe('draandreinadawila');
+    expect(instagramUrl).toBe('https://www.instagram.com/draandreinadawila/');
+  });
   it("directs appointments to the provided WhatsApp number and message", () => {
     const url = new URL(whatsappUrl());
     expect(url.origin + url.pathname).toBe("https://wa.me/5566999221437");
