@@ -13,6 +13,6 @@
 - [x] Verificar leitura completa e navegação dos depoimentos em celular e desktop.
 - [x] Aplicar escala tipográfica contida, títulos retos e simplificar elementos redundantes.
 - [x] Verificar composição e controles em celular e desktop.
-- [ ] Acrescentar etapas do atendimento, formulário de interesse e dúvidas frequentes da referência, preservando a estrutura.
-- [ ] Verificar o envio ao WhatsApp, dúvidas, imagens e composição em celular, tablet e desktop.
-- [ ] Integrar a seção Instagram após receber o perfil oficial.
+- [x] Acrescentar etapas do atendimento, formulário de interesse e dúvidas frequentes da referência, preservando a estrutura.
+- [x] Verificar o envio ao WhatsApp, dúvidas, imagens e composição em celular, tablet e desktop.
+- [ ] Integrar a seção Instagram — aguardando o perfil oficial solicitado ao usuário.
