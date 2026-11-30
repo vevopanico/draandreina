@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowUpRight, CalendarDays, ClipboardList, MessagesSquare, ScanFace } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import portrait from '@/assets/portrait.jpg.asset.json';
 import { Reveal } from '@/components/editorial-motion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -8,16 +9,18 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { clinic, interestWhatsappUrl } from '@/lib/clinic';
 
 const steps = [
-  { title: 'Agendamento', text: 'Uma primeira conversa para tirar suas dúvidas e consultar os horários disponíveis para avaliação.', icon: CalendarDays },
-  { title: 'Avaliação individual', text: 'O momento de compartilhar seus objetivos e avaliar suas características e necessidades.', icon: ScanFace },
-  { title: 'Planejamento', text: 'As possibilidades são consideradas de forma personalizada, respeitando sua beleza individual.', icon: ClipboardList },
-  { title: 'Próximos passos', text: 'Converse sobre os cuidados e as orientações indicadas para o seu planejamento.', icon: MessagesSquare },
+  { title: 'Agendamento', text: 'Uma primeira conversa para tirar suas dúvidas e consultar os horários disponíveis para avaliação.' },
+  { title: 'Avaliação presencial', text: 'O momento de compartilhar seus objetivos e avaliar suas características e necessidades.' },
+  { title: 'Planejamento personalizado', text: 'As possibilidades são consideradas de forma individual, respeitando sua beleza e seus traços.' },
+  { title: 'Procedimento e acompanhamento', text: 'O cuidado segue o planejamento definido para você, com as orientações indicadas em cada etapa.' },
 ];
 
 export function AppointmentJourney() {
-  return <section id="experiencia" className="section journey-section" aria-labelledby="journey-title"><div className="shell">
-    <Reveal className="section-heading"><h2 id="journey-title" className="section-title">Cuidado em cada etapa.</h2><p className="body-copy">Da primeira conversa ao planejamento, um olhar atento às suas características e aos seus objetivos.</p></Reveal>
-    <ol className="journey-grid">{steps.map(({ title, text, icon: Icon }, index) => <li key={title}><Reveal delay={index * 0.08}><Icon className="journey-icon" size={24} strokeWidth={1.25} aria-hidden="true" /><h3>{title}</h3><p>{text}</p></Reveal></li>)}</ol>
+  return <section id="experiencia" className="section journey-section" aria-labelledby="journey-title"><div className="shell journey-grid">
+    <Reveal><img src={portrait.url} className="journey-photo" alt="Dra. Andreina Dawila sorrindo em retrato profissional" loading="lazy" decoding="async" /></Reveal>
+    <div className="journey-copy"><Reveal><h2 id="journey-title" className="section-title">Cuidado em cada etapa.</h2></Reveal>
+      <ol className="journey-steps">{steps.map(({ title, text }, index) => <li key={title}><Reveal className="journey-step" delay={index * 0.08}><span className="num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><h3>{title}</h3><p>{text}</p></Reveal></li>)}</ol>
+    </div>
   </div></section>;
 }
 
@@ -33,7 +36,7 @@ export function InterestForm({ treatments }: { treatments: string[] }) {
     window.open(url, '_blank', 'noopener,noreferrer');
     setSentUrl(url);
   }
-  return <section id="avaliacao" className="section interest-section" aria-labelledby="interest-title"><div className="shell interest-grid">
+  return <section id="avaliacao" className="section section-beige interest-section" aria-labelledby="interest-title"><div className="shell interest-grid">
     <Reveal><h2 id="interest-title" className="section-title">O primeiro passo é uma boa conversa.</h2><p className="body-copy">Uma avaliação individualizada para conhecer suas expectativas e considerar os cuidados que fazem sentido para você.</p></Reveal>
     <Reveal><form className="interest-form" onSubmit={submit}>
       <div className="interest-field"><label htmlFor="interest-name">Seu nome</label><Input id="interest-name" className="interest-control" autoComplete="name" required maxLength={100} pattern=".*\S.*" value={name} onChange={event => setName(event.target.value)} /></div>
@@ -47,16 +50,16 @@ export function InterestForm({ treatments }: { treatments: string[] }) {
 }
 
 const questions = [
-  { question: 'Como saber qual procedimento é indicado para mim?', answer: 'A indicação depende de uma avaliação profissional individualizada, considerando suas características, necessidades e objetivos. O planejamento é personalizado para cada paciente.' },
+  { question: 'Como saber qual tratamento é indicado para mim?', answer: 'A indicação depende de uma avaliação profissional individualizada, considerando suas características, necessidades e objetivos. O planejamento é personalizado para cada paciente.' },
   { question: 'Os tratamentos são personalizados?', answer: 'Sim. Cada planejamento considera as características e necessidades de cada paciente, buscando harmonia e naturalidade, com respeito aos traços individuais.' },
-  { question: 'Como faço para agendar uma avaliação?', answer: `Entre em contato pelo WhatsApp ${clinic.displayPhone} para conversar com a equipe e consultar os horários disponíveis.` },
-  { question: 'Os resultados são iguais para todos?', answer: 'Não. Os resultados podem variar de acordo com as características individuais de cada paciente. As comparações apresentadas são resultados reais e não representam uma garantia de resultado.' },
+  { question: 'Como funciona a avaliação?', answer: 'A avaliação começa com uma escuta cuidadosa dos seus objetivos. A partir das suas características e necessidades, é feito um planejamento pensado especialmente para você.' },
+  { question: 'Como faço para agendar?', answer: `Entre em contato pelo WhatsApp ${clinic.displayPhone} para conversar com a equipe e consultar os horários disponíveis.` },
   { question: 'Onde fica o consultório?', answer: `${clinic.name} atende em ${clinic.address}` },
 ];
 
 export function ClinicQuestions() {
-  return <section id="duvidas" className="section questions-section" aria-labelledby="questions-title"><div className="shell questions-grid">
-    <Reveal><h2 id="questions-title" className="section-title">Informação também é cuidado.</h2><p className="body-copy">Dúvidas frequentes antes da sua avaliação.</p></Reveal>
+  return <section id="duvidas" className="section section-sand questions-section" aria-labelledby="questions-title"><div className="shell questions-grid">
+    <Reveal><h2 id="questions-title" className="section-title">Perguntas frequentes.</h2><p className="body-copy">Respostas para dúvidas comuns antes da sua avaliação.</p></Reveal>
     <Reveal><Accordion type="single" collapsible className="clinic-questions">{questions.map((item, index) => <AccordionItem value={`question-${index}`} key={item.question}><AccordionTrigger className="clinic-question">{item.question}</AccordionTrigger><AccordionContent className="clinic-answer">{item.answer}</AccordionContent></AccordionItem>)}</Accordion></Reveal>
   </div></section>;
 }
