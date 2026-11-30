@@ -1273,8 +1273,13 @@
   color: var(--gold);
   transition: transform var(--transition-ui);
 }
-.clinic-question[data-state="open"] .clinic-question-plus {
+.clinic-question[data-state="open"] .clinic-question-plus,
+.treatment-mobile-trigger[data-state="open"] .clinic-question-plus {
   transform: rotate(45deg);
+}
+.clinic-question > svg:last-child,
+.treatment-mobile-trigger > svg:last-child {
+  display: none;
 }
 .clinic-answer {
   font-size: var(--type-card);
