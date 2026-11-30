@@ -10,6 +10,8 @@ const buttonVariants = cva(
     variants: {
       variant: {
         editorial: "editorial-button",
+        gold: "gold-button",
+        goldOutline: "gold-outline-button",
         quiet: "quiet-button",
         ivory: "ivory-button",
         image: "image-button",
