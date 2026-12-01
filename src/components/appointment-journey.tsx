@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight, Plus } from "lucide-react";
 import portrait from "@/assets/portrait.jpg.asset.json";
-import { ArchedParallax, Reveal, ScrollLine } from "@/components/editorial-motion";
+import { ArchedParallax, Reveal, ScrollLine, TextReveal } from "@/components/editorial-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -56,7 +56,9 @@ export function AppointmentJourney() {
           <Reveal>
             <p className="label">Jornada</p>
             <h2 id="journey-title" className="section-title">
-              Cuidado em cada <em>etapa</em>.
+              <TextReveal delay={0.08}>
+                Cuidado em cada <em>etapa</em>.
+              </TextReveal>
             </h2>
           </Reveal>
 
@@ -104,12 +106,16 @@ export function InterestForm({ treatments }: { treatments: string[] }) {
         <Reveal>
           <p className="label">Pré-agendamento</p>
           <h2 id="interest-title" className="section-title">
-            O primeiro passo é uma <em>boa conversa</em>.
+            <TextReveal delay={0.08}>
+              O primeiro passo é uma <em>boa conversa</em>.
+            </TextReveal>
           </h2>
-          <p className="body-copy">
-            Uma avaliação individualizada para conhecer suas expectativas e considerar os cuidados
-            que fazem sentido para você.
-          </p>
+          <Reveal delay={0.18}>
+            <p className="body-copy">
+              Uma avaliação individualizada para conhecer suas expectativas e considerar os cuidados
+              que fazem sentido para você.
+            </p>
+          </Reveal>
         </Reveal>
 
         <Reveal>
@@ -232,9 +238,13 @@ export function ClinicQuestions() {
         <Reveal>
           <p className="label">Esclarecimentos</p>
           <h2 id="questions-title" className="section-title">
-            Perguntas <em>frequentes</em>.
+            <TextReveal delay={0.08}>
+              Perguntas <em>frequentes</em>.
+            </TextReveal>
           </h2>
-          <p className="body-copy">Respostas para dúvidas comuns antes da sua avaliação.</p>
+          <Reveal delay={0.18}>
+            <p className="body-copy">Respostas para dúvidas comuns antes da sua avaliação.</p>
+          </Reveal>
         </Reveal>
 
         <Reveal>

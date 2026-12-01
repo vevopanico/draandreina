@@ -16,13 +16,37 @@ export function Reveal({
   return (
     <motion.div
       className={className}
-      initial={reduced ? false : { opacity: 0, y: 16 }}
+      initial={reduced ? false : { opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: reduced ? 0 : 0.85, delay, ease: editorialEase }}
+      viewport={{ once: true, amount: 0.18 }}
+      transition={{ duration: reduced ? 0 : 0.78, delay, ease: editorialEase }}
     >
       {children}
     </motion.div>
+  );
+}
+
+export function TextReveal({
+  children,
+  className = "",
+  delay = 0,
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+}) {
+  const reduced = useReducedMotion();
+  return (
+    <span className={`title-mask ${className}`}>
+      <motion.span
+        initial={reduced ? false : { y: "100%", opacity: 0 }}
+        whileInView={{ y: 0, opacity: 1 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: reduced ? 0 : 0.85, delay, ease: editorialEase }}
+      >
+        {children}
+      </motion.span>
+    </span>
   );
 }
 

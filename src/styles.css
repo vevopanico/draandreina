@@ -244,7 +244,7 @@
 /* Signature arched-top portrait frame */
 .arch-frame {
   overflow: hidden;
-  border-radius: 999px 999px 2px 2px;
+  border-radius: 2px;
   border: 1px solid var(--border);
   background: var(--secondary);
 }
@@ -1783,6 +1783,7 @@
     aspect-ratio: 1 / 1;
   }
   .instagram-mosaic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
   .instagram-mosaic--live {

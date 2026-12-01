@@ -20,6 +20,7 @@ import {
   ArchedParallax,
   HeroPhoto,
   Reveal,
+  TextReveal,
   TitleLine,
   editorialEase,
 } from "@/components/editorial-motion";
@@ -51,6 +52,7 @@ import hero from "@/assets/andreina-editorial.jpg.asset.json";
 import heroMobile from "@/assets/andreina-mobile-960.webp.asset.json";
 import about from "@/assets/about.jpg.asset.json";
 import portrait from "@/assets/portrait.jpg.asset.json";
+import appointment from "@/assets/appointment.jpg.asset.json";
 import result from "@/assets/result.jpg.asset.json";
 import result2 from "@/assets/result2.jpg.asset.json";
 import result3 from "@/assets/result3.jpg.asset.json";
@@ -418,24 +420,34 @@ function Index() {
             <Reveal className="about-copy">
               <p className="label">Essência</p>
               <h2 id="about-title" className="section-title">
-                Beleza, <em>equilíbrio</em> e naturalidade.
+                <TextReveal delay={0.08}>
+                  Beleza, <em>equilíbrio</em> e naturalidade.
+                </TextReveal>
               </h2>
-              <p className="body-copy about-dropcap">
-                A Dra. Andreina Dawila atua nas áreas de odontologia estética e harmonização facial,
-                com tratamentos voltados à valorização da beleza individual.
-              </p>
-              <p className="body-copy">
-                Cada planejamento considera as características e necessidades de cada paciente,
-                buscando resultados harmônicos e personalizados.
-              </p>
-              <p className="body-copy">
-                Mais do que realizar procedimentos, a proposta é oferecer uma experiência de
-                cuidado, atenção aos detalhes e valorização da autoestima.
-              </p>
-              <blockquote className="about-quote">
-                &ldquo;Mais do que realizar procedimentos, a proposta é oferecer uma experiência de
-                cuidado.&rdquo;
-              </blockquote>
+              <Reveal delay={0.16}>
+                <p className="body-copy about-dropcap">
+                  A Dra. Andreina Dawila atua nas áreas de odontologia estética e harmonização
+                  facial, com tratamentos voltados à valorização da beleza individual.
+                </p>
+              </Reveal>
+              <Reveal delay={0.24}>
+                <p className="body-copy">
+                  Cada planejamento considera as características e necessidades de cada paciente,
+                  buscando resultados harmônicos e personalizados.
+                </p>
+              </Reveal>
+              <Reveal delay={0.32}>
+                <p className="body-copy">
+                  Mais do que realizar procedimentos, a proposta é oferecer uma experiência de
+                  cuidado, atenção aos detalhes e valorização da autoestima.
+                </p>
+              </Reveal>
+              <Reveal delay={0.4}>
+                <blockquote className="about-quote">
+                  &ldquo;Mais do que realizar procedimentos, a proposta é oferecer uma experiência
+                  de cuidado.&rdquo;
+                </blockquote>
+              </Reveal>
             </Reveal>
           </div>
         </section>
@@ -450,13 +462,17 @@ function Index() {
               <div>
                 <p className="label">Procedimentos</p>
                 <h2 id="treatments-title" className="section-title">
-                  Tratamentos pensados para <em>valorizar você</em>.
+                  <TextReveal delay={0.08}>
+                    Tratamentos pensados para <em>valorizar você</em>.
+                  </TextReveal>
                 </h2>
               </div>
-              <p className="body-copy">
-                Cada procedimento é planejado individualmente, respeitando as características e os
-                objetivos de cada paciente.
-              </p>
+              <Reveal delay={0.18}>
+                <p className="body-copy">
+                  Cada procedimento é planejado individualmente, respeitando as características e os
+                  objetivos de cada paciente.
+                </p>
+              </Reveal>
             </Reveal>
 
             <div className="treatments-desktop">
@@ -546,10 +562,12 @@ function Index() {
               <div>
                 <p className="label">Galeria real</p>
                 <h2 id="results-title" className="section-title">
-                  Resultados que valorizam a <em>naturalidade</em>.
+                  <TextReveal delay={0.08}>
+                    Resultados que valorizam a <em>naturalidade</em>.
+                  </TextReveal>
                 </h2>
               </div>
-              <div className="results-aside">
+              <Reveal className="results-aside" delay={0.18}>
                 <p className="body-copy">
                   Cada resultado representa um planejamento individualizado, respeitando as
                   características e a beleza de cada paciente.
@@ -558,7 +576,7 @@ function Index() {
                   Os resultados podem variar de acordo com as características individuais de cada
                   paciente.
                 </p>
-              </div>
+              </Reveal>
             </Reveal>
           </div>
           <ResultsGallery images={resultImages} onOpen={openResult} />
@@ -570,13 +588,17 @@ function Index() {
               <div>
                 <p className="label">Diferenciais</p>
                 <h2 id="care-title" className="section-title">
-                  Uma experiência que começa no <em>cuidado</em>.
+                  <TextReveal delay={0.08}>
+                    Uma experiência que começa no <em>cuidado</em>.
+                  </TextReveal>
                 </h2>
               </div>
-              <p className="body-copy">
-                Escuta atenta, planejamento individualizado e respeito aos seus traços em cada etapa
-                do atendimento.
-              </p>
+              <Reveal delay={0.18}>
+                <p className="body-copy">
+                  Escuta atenta, planejamento individualizado e respeito aos seus traços em cada
+                  etapa do atendimento.
+                </p>
+              </Reveal>
             </Reveal>
 
             <div className="pillars-grid">
@@ -604,11 +626,15 @@ function Index() {
             <Reveal className="testimonials-header">
               <p className="label">Depoimentos</p>
               <h2 id="depoimentos-title" className="section-title">
-                Experiências que <em>falam por si</em>.
+                <TextReveal delay={0.08}>
+                  Experiências que <em>falam por si</em>.
+                </TextReveal>
               </h2>
-              <p className="body-copy testimonials-subtitle">
-                A confiança de quem já viveu essa experiência.
-              </p>
+              <Reveal delay={0.18}>
+                <p className="body-copy testimonials-subtitle">
+                  A confiança de quem já viveu essa experiência.
+                </p>
+              </Reveal>
             </Reveal>
             <Reveal>
               <TestimonialsCarousel onOpen={openReview} />
@@ -643,13 +669,19 @@ function Index() {
             <Reveal className="appointment-copy">
               <p className="label">Atendimento personalizado</p>
               <h2 id="appointment-title" className="section-title">
-                Seu próximo passo começa com uma <em>avaliação</em>.
+                <TextReveal delay={0.08}>
+                  Seu próximo passo começa com uma <em>avaliação</em>.
+                </TextReveal>
               </h2>
-              <p className="body-copy">
-                Conheça as possibilidades de tratamento e descubra quais cuidados fazem sentido para
-                você.
-              </p>
-              <AppointmentLink label="Agendar pelo WhatsApp" variant="gold" />
+              <Reveal delay={0.18}>
+                <p className="body-copy">
+                  Conheça as possibilidades de tratamento e descubra quais cuidados fazem sentido
+                  para você.
+                </p>
+              </Reveal>
+              <Reveal delay={0.26}>
+                <AppointmentLink label="Agendar pelo WhatsApp" variant="gold" />
+              </Reveal>
             </Reveal>
           </div>
         </section>
@@ -664,7 +696,9 @@ function Index() {
               <Reveal className="location-copy">
                 <p className="label">Localização</p>
                 <h2 id="location-title" className="section-title">
-                  Estamos esperando <em>por você</em>.
+                  <TextReveal delay={0.08}>
+                    Estamos esperando <em>por você</em>.
+                  </TextReveal>
                 </h2>
                 <div className="contact-line">
                   <MapPin aria-hidden="true" />
@@ -713,19 +747,25 @@ function Index() {
             <Reveal className="instagram-copy">
               <p className="label">@{clinic.instagram}</p>
               <h2 id="instagram-title" className="section-title">
-                Acompanhe <em>nossa essência</em>.
+                <TextReveal delay={0.08}>
+                  Acompanhe <em>nossa essência</em>.
+                </TextReveal>
               </h2>
-              <p className="body-copy">
-                Um olhar sobre os cuidados, os bastidores e os resultados que valorizam a beleza
-                natural.
-              </p>
-              <Button asChild variant="goldOutline">
-                <a href={instagramUrl} target="_blank" rel="noopener noreferrer">
-                  <Instagram size={15} strokeWidth={1.5} aria-hidden="true" />
-                  Seguir no Instagram
-                  <ArrowUpRight size={15} />
-                </a>
-              </Button>
+              <Reveal delay={0.18}>
+                <p className="body-copy">
+                  Um olhar sobre os cuidados, os bastidores e os resultados que valorizam a beleza
+                  natural.
+                </p>
+              </Reveal>
+              <Reveal delay={0.26}>
+                <Button asChild variant="goldOutline">
+                  <a href={instagramUrl} target="_blank" rel="noopener noreferrer">
+                    <Instagram size={15} strokeWidth={1.5} aria-hidden="true" />
+                    Seguir no Instagram
+                    <ArrowUpRight size={15} />
+                  </a>
+                </Button>
+              </Reveal>
             </Reveal>
 
             <Reveal
@@ -771,54 +811,50 @@ function Index() {
                 ))
               ) : (
                 <>
-                  <a
-                    href={instagramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="instagram-tile"
-                    aria-label="Ver perfil @draandreinadawila no Instagram"
-                  >
-                    <img
-                      src={about.url}
-                      alt="Dra. Andreina Dawila em retrato no consultório"
-                      width={600}
-                      height={800}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </a>
-                  <a
-                    href={instagramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="instagram-tile"
-                    aria-label="Ver perfil @draandreinadawila no Instagram"
-                  >
-                    <img
-                      src={portrait.url}
-                      alt="Dra. Andreina Dawila sorrindo no consultório"
-                      width={600}
-                      height={800}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </a>
-                  <a
-                    href={instagramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="instagram-tile"
-                    aria-label="Ver perfil @draandreinadawila no Instagram"
-                  >
-                    <img
-                      src={fullface.url}
-                      alt="Atendimento estético com a Dra. Andreina Dawila"
-                      width={600}
-                      height={800}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </a>
+                  {[
+                    {
+                      src: about.url,
+                      alt: "Dra. Andreina Dawila em retrato no consultório",
+                    },
+                    {
+                      src: portrait.url,
+                      alt: "Dra. Andreina Dawila sorrindo no consultório",
+                    },
+                    {
+                      src: fullface.url,
+                      alt: "Atendimento estético com a Dra. Andreina Dawila",
+                    },
+                    {
+                      src: appointment.url,
+                      alt: "Atendimento personalizado no consultório da Dra. Andreina Dawila",
+                    },
+                    {
+                      src: hero.url,
+                      alt: "Dra. Andreina Dawila — Odontologia Estética e Harmonização Facial",
+                    },
+                    {
+                      src: result.url,
+                      alt: "Resultado de estética dental com a Dra. Andreina Dawila",
+                    },
+                  ].map((item) => (
+                    <a
+                      key={item.src}
+                      href={instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="instagram-tile"
+                      aria-label={`Ver perfil @${clinic.instagram} no Instagram`}
+                    >
+                      <img
+                        src={item.src}
+                        alt={item.alt}
+                        width={600}
+                        height={800}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </a>
+                  ))}
                 </>
               )}
             </Reveal>
