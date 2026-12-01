@@ -6,7 +6,9 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
+  Film,
   Instagram,
+  Layers,
   MapPin,
   Menu,
   MessageCircle,
@@ -36,7 +38,15 @@ import {
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { testimonials } from "@/lib/testimonials";
-import { clinic, directionsUrl, instagramUrl, mapUrl, whatsappUrl } from "@/lib/clinic";
+import { getInstagramFeed } from "@/lib/instagram";
+import {
+  clinic,
+  directionsUrl,
+  googleReviewsUrl,
+  instagramUrl,
+  mapUrl,
+  whatsappUrl,
+} from "@/lib/clinic";
 import hero from "@/assets/andreina-editorial.jpg.asset.json";
 import heroMobile from "@/assets/andreina-mobile-960.webp.asset.json";
 import about from "@/assets/about.jpg.asset.json";
@@ -55,7 +65,7 @@ import result11 from "@/assets/result11.jpg.asset.json";
 import fullface from "@/assets/fullface.jpg.asset.json";
 
 const pageDescription =
-  "Odontologia estética, harmonização facial e planejamento estético personalizado com a Dra. Andreina Dawila em Sinop, MT. Agende sua avaliação.";
+  "Odontologia estética em Sinop MT, harmonização facial em Sinop MT, facetas dentárias em Sinop e estética dental com a Dra. Andreina Dawila. Agende sua avaliação.";
 
 const structuredData = JSON.stringify({
   "@context": "https://schema.org",
@@ -75,10 +85,18 @@ const structuredData = JSON.stringify({
 });
 
 export const Route = createFileRoute("/")({
+  loader: () => getInstagramFeed(),
   head: () => ({
     meta: [
-      { title: "Dra. Andreina Dawila | Odontologia Estética & Harmonização Facial" },
+      {
+        title: "Dra. Andreina Dawila | Odontologia Estética e Harmonização Facial em Sinop MT",
+      },
       { name: "description", content: pageDescription },
+      {
+        name: "keywords",
+        content:
+          "Dra. Andreina Dawila, Harmonização facial em Sinop MT, Facetas dentárias em Sinop, Estética dental em Sinop, Odontologia estética em Sinop MT",
+      },
       { property: "og:title", content: "Dra. Andreina Dawila | Beleza, equilíbrio e naturalidade" },
       { property: "og:description", content: pageDescription },
       { property: "og:type", content: "website" },
@@ -205,6 +223,7 @@ function AppointmentLink({
 }
 
 function Index() {
+  const instagramFeed = Route.useLoaderData();
   const [scrolled, setScrolled] = useState(false);
   const [hasScrolled, setHasScrolled] = useState(false);
   const [quickContact, setQuickContact] = useState(false);
@@ -582,20 +601,25 @@ function Index() {
           aria-labelledby="depoimentos-title"
         >
           <div className="shell">
-            <Reveal>
-              <p className="label" style={{ justifyContent: "center" }}>
-                Depoimentos
-              </p>
-              <h2
-                id="depoimentos-title"
-                className="section-title"
-                style={{ marginInline: "auto", textAlign: "center", marginBottom: "48px" }}
-              >
-                Palavras de quem confia no <em>cuidado</em>.
+            <Reveal className="testimonials-header">
+              <p className="label">Depoimentos</p>
+              <h2 id="depoimentos-title" className="section-title">
+                Experiências que <em>falam por si</em>.
               </h2>
+              <p className="body-copy testimonials-subtitle">
+                A confiança de quem já viveu essa experiência.
+              </p>
             </Reveal>
             <Reveal>
               <TestimonialsCarousel onOpen={openReview} />
+              <div className="testimonials-google-cta">
+                <Button asChild variant="goldOutline">
+                  <a href={googleReviewsUrl} target="_blank" rel="noopener noreferrer">
+                    Ver todas as avaliações no Google
+                    <ArrowUpRight size={15} />
+                  </a>
+                </Button>
+              </div>
             </Reveal>
           </div>
         </section>
@@ -689,52 +713,114 @@ function Index() {
             <Reveal className="instagram-copy">
               <p className="label">@{clinic.instagram}</p>
               <h2 id="instagram-title" className="section-title">
-                Cuidado, rotina e <em>beleza natural</em>.
+                Acompanhe <em>nossa essência</em>.
               </h2>
               <p className="body-copy">
-                Acompanhe a Dra. Andreina Dawila no Instagram: cuidados estéticos, naturalidade e um
-                olhar atento à beleza individual.
+                Um olhar sobre os cuidados, os bastidores e os resultados que valorizam a beleza
+                natural.
               </p>
               <Button asChild variant="goldOutline">
                 <a href={instagramUrl} target="_blank" rel="noopener noreferrer">
                   <Instagram size={15} strokeWidth={1.5} aria-hidden="true" />
-                  Seguir @{clinic.instagram}
+                  Seguir no Instagram
                   <ArrowUpRight size={15} />
                 </a>
               </Button>
             </Reveal>
 
-            <Reveal className="instagram-mosaic" delay={0.1}>
-              <div className="instagram-tile">
-                <img
-                  src={about.url}
-                  alt="Dra. Andreina Dawila em retrato no consultório"
-                  width={600}
-                  height={800}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div className="instagram-tile">
-                <img
-                  src={portrait.url}
-                  alt="Dra. Andreina Dawila sorrindo no consultório"
-                  width={600}
-                  height={800}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div className="instagram-tile">
-                <img
-                  src={fullface.url}
-                  alt="Atendimento estético com a Dra. Andreina Dawila"
-                  width={600}
-                  height={800}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
+            <Reveal
+              className={`instagram-mosaic ${instagramFeed?.status === "live" && instagramFeed.posts.length > 0 ? "instagram-mosaic--live" : ""}`}
+              delay={0.1}
+            >
+              {instagramFeed?.status === "live" && instagramFeed.posts.length > 0 ? (
+                instagramFeed.posts.map((post) => (
+                  <a
+                    key={post.id}
+                    href={post.permalink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="instagram-tile"
+                    aria-label={
+                      post.caption
+                        ? `Abrir publicação no Instagram: ${post.caption.slice(0, 80)}`
+                        : "Abrir publicação no Instagram da Dra. Andreina Dawila"
+                    }
+                  >
+                    <img
+                      src={post.mediaUrl}
+                      alt={
+                        post.caption?.slice(0, 110) ||
+                        "Publicação no Instagram da Dra. Andreina Dawila"
+                      }
+                      width={600}
+                      height={800}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    {post.mediaType === "VIDEO" && (
+                      <span className="instagram-media-badge" aria-label="Vídeo ou Reel">
+                        <Film size={13} strokeWidth={1.6} aria-hidden="true" />
+                      </span>
+                    )}
+                    {post.mediaType === "CAROUSEL_ALBUM" && (
+                      <span className="instagram-media-badge" aria-label="Carrossel de imagens">
+                        <Layers size={13} strokeWidth={1.6} aria-hidden="true" />
+                      </span>
+                    )}
+                  </a>
+                ))
+              ) : (
+                <>
+                  <a
+                    href={instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="instagram-tile"
+                    aria-label="Ver perfil @draandreinadawila no Instagram"
+                  >
+                    <img
+                      src={about.url}
+                      alt="Dra. Andreina Dawila em retrato no consultório"
+                      width={600}
+                      height={800}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </a>
+                  <a
+                    href={instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="instagram-tile"
+                    aria-label="Ver perfil @draandreinadawila no Instagram"
+                  >
+                    <img
+                      src={portrait.url}
+                      alt="Dra. Andreina Dawila sorrindo no consultório"
+                      width={600}
+                      height={800}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </a>
+                  <a
+                    href={instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="instagram-tile"
+                    aria-label="Ver perfil @draandreinadawila no Instagram"
+                  >
+                    <img
+                      src={fullface.url}
+                      alt="Atendimento estético com a Dra. Andreina Dawila"
+                      width={600}
+                      height={800}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </a>
+                </>
+              )}
             </Reveal>
           </div>
         </section>
