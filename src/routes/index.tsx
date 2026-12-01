@@ -6,9 +6,7 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
-  Film,
   Instagram,
-  Layers,
   MapPin,
   Menu,
   MessageCircle,
@@ -39,7 +37,6 @@ import {
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { testimonials } from "@/lib/testimonials";
-import { getInstagramFeed } from "@/lib/instagram";
 import {
   clinic,
   directionsUrl,
@@ -52,7 +49,6 @@ import hero from "@/assets/andreina-editorial.jpg.asset.json";
 import heroMobile from "@/assets/andreina-mobile-960.webp.asset.json";
 import about from "@/assets/about.jpg.asset.json";
 import portrait from "@/assets/portrait.jpg.asset.json";
-import appointment from "@/assets/appointment.jpg.asset.json";
 import result from "@/assets/result.jpg.asset.json";
 import result2 from "@/assets/result2.jpg.asset.json";
 import result3 from "@/assets/result3.jpg.asset.json";
@@ -87,7 +83,6 @@ const structuredData = JSON.stringify({
 });
 
 export const Route = createFileRoute("/")({
-  loader: () => getInstagramFeed(),
   head: () => ({
     meta: [
       {
@@ -225,7 +220,6 @@ function AppointmentLink({
 }
 
 function Index() {
-  const instagramFeed = Route.useLoaderData();
   const [scrolled, setScrolled] = useState(false);
   const [hasScrolled, setHasScrolled] = useState(false);
   const [quickContact, setQuickContact] = useState(false);
@@ -736,125 +730,6 @@ function Index() {
         </section>
 
         <ClinicQuestions />
-
-        <section id="instagram" className="section" aria-labelledby="instagram-title">
-          <div className="shell instagram-strip">
-            <Reveal className="instagram-copy">
-              <p className="label">@{clinic.instagram}</p>
-              <h2 id="instagram-title" className="section-title">
-                <TextReveal delay={0.08}>
-                  Acompanhe <em>nossa essência</em>.
-                </TextReveal>
-              </h2>
-              <Reveal delay={0.18}>
-                <p className="body-copy">
-                  Um olhar sobre os cuidados, os bastidores e os resultados que valorizam a beleza
-                  natural.
-                </p>
-              </Reveal>
-              <Reveal delay={0.26}>
-                <Button asChild variant="goldOutline">
-                  <a href={instagramUrl} target="_blank" rel="noopener noreferrer">
-                    <Instagram size={15} strokeWidth={1.5} aria-hidden="true" />
-                    Seguir no Instagram
-                    <ArrowUpRight size={15} />
-                  </a>
-                </Button>
-              </Reveal>
-            </Reveal>
-
-            <Reveal
-              className={`instagram-mosaic ${instagramFeed?.status === "live" && instagramFeed.posts.length > 0 ? "instagram-mosaic--live" : ""}`}
-              delay={0.1}
-            >
-              {instagramFeed?.status === "live" && instagramFeed.posts.length > 0 ? (
-                instagramFeed.posts.map((post) => (
-                  <a
-                    key={post.id}
-                    href={post.permalink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="instagram-tile"
-                    aria-label={
-                      post.caption
-                        ? `Abrir publicação no Instagram: ${post.caption.slice(0, 80)}`
-                        : "Abrir publicação no Instagram da Dra. Andreina Dawila"
-                    }
-                  >
-                    <img
-                      src={post.mediaUrl}
-                      alt={
-                        post.caption?.slice(0, 110) ||
-                        "Publicação no Instagram da Dra. Andreina Dawila"
-                      }
-                      width={600}
-                      height={800}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    {post.mediaType === "VIDEO" && (
-                      <span className="instagram-media-badge" aria-label="Vídeo ou Reel">
-                        <Film size={13} strokeWidth={1.6} aria-hidden="true" />
-                      </span>
-                    )}
-                    {post.mediaType === "CAROUSEL_ALBUM" && (
-                      <span className="instagram-media-badge" aria-label="Carrossel de imagens">
-                        <Layers size={13} strokeWidth={1.6} aria-hidden="true" />
-                      </span>
-                    )}
-                  </a>
-                ))
-              ) : (
-                <>
-                  {[
-                    {
-                      src: about.url,
-                      alt: "Dra. Andreina Dawila em retrato no consultório",
-                    },
-                    {
-                      src: portrait.url,
-                      alt: "Dra. Andreina Dawila sorrindo no consultório",
-                    },
-                    {
-                      src: fullface.url,
-                      alt: "Atendimento estético com a Dra. Andreina Dawila",
-                    },
-                    {
-                      src: appointment.url,
-                      alt: "Atendimento personalizado no consultório da Dra. Andreina Dawila",
-                    },
-                    {
-                      src: hero.url,
-                      alt: "Dra. Andreina Dawila — Odontologia Estética e Harmonização Facial",
-                    },
-                    {
-                      src: result.url,
-                      alt: "Resultado de estética dental com a Dra. Andreina Dawila",
-                    },
-                  ].map((item) => (
-                    <a
-                      key={item.src}
-                      href={instagramUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="instagram-tile"
-                      aria-label={`Ver perfil @${clinic.instagram} no Instagram`}
-                    >
-                      <img
-                        src={item.src}
-                        alt={item.alt}
-                        width={600}
-                        height={800}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </a>
-                  ))}
-                </>
-              )}
-            </Reveal>
-          </div>
-        </section>
       </main>
 
       <footer className="footer">
@@ -882,8 +757,15 @@ function Index() {
               <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
                 {clinic.displayPhone}
               </a>
-              <a href={instagramUrl} target="_blank" rel="noopener noreferrer">
-                @{clinic.instagram}
+              <a
+                href={instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-instagram-link"
+                aria-label={`Instagram @${clinic.instagram}`}
+              >
+                <Instagram size={16} strokeWidth={1.5} aria-hidden="true" />
+                <span>@{clinic.instagram}</span>
               </a>
             </div>
             <div className="footer-col">

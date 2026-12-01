@@ -1431,6 +1431,16 @@
   color: var(--on-ink-muted);
   transition: color var(--transition-ui);
 }
+.footer-col a.footer-instagram-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+.footer-col a.footer-instagram-link svg {
+  color: var(--gold);
+  flex-shrink: 0;
+}
 .footer-bottom {
   border-top: 1px solid var(--ink-line);
   padding-top: 26px;
