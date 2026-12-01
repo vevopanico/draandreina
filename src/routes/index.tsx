@@ -398,11 +398,6 @@ function Index() {
               </motion.div>
             </div>
           </div>
-
-          <a href="#sobre" className="hero-scroll" aria-label="Rolar para a seção sobre">
-            <span>scroll</span>
-            <span className="hero-scroll-line" aria-hidden="true" />
-          </a>
         </section>
 
         <section id="sobre" className="section" aria-labelledby="about-title">
