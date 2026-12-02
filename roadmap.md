@@ -19,3 +19,6 @@
 
 - [x] Distribuir as quatro fotos enviadas em espaços únicos, sem repetição.
 - [x] Corrigir os erros atuais e verificar as fotos no celular e computador.
+
+- [x] Corrigir contraste do topo e cabeçalho sem alterar textos, identidade ou fotos.
+- [x] Verificar rosto, botões e leitura em 360, 390 e 430px, incluindo altura de 640px, e desktop.

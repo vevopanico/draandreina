@@ -228,7 +228,7 @@ function Index() {
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
-      setScrolled(y > 60);
+      setScrolled(y > 24);
       if (y > 120) setHasScrolled(true);
     };
     onScroll();
@@ -380,10 +380,12 @@ function Index() {
                 transition={{ duration: reduced ? 0 : 0.8, delay: 0.73, ease: editorialEase }}
               >
                 <AppointmentLink label="Agendar avaliação" variant="gold" />
-                <a href="#tratamentos" className="hero-secondary-link">
-                  Conhecer tratamentos
-                  <ArrowDown size={13} strokeWidth={1.5} aria-hidden="true" />
-                </a>
+                <Button asChild variant="goldOutline" className="hero-secondary-link">
+                  <a href="#tratamentos">
+                    Conhecer tratamentos
+                    <ArrowDown size={13} strokeWidth={1.5} aria-hidden="true" />
+                  </a>
+                </Button>
               </motion.div>
             </div>
           </div>
