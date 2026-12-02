@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight, Plus } from "lucide-react";
-import portrait from "@/assets/portrait.jpg.asset.json";
+import { clinicPhotos } from "@/lib/clinic-photos";
 import { ArchedParallax, Reveal, ScrollLine, TextReveal } from "@/components/editorial-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -44,11 +44,11 @@ export function AppointmentJourney() {
       <div className="shell journey-layout">
         <Reveal>
           <ArchedParallax
-            src={portrait.url}
-            alt="Dra. Andreina Dawila sorrindo em retrato profissional"
+            src={clinicPhotos.journey.url}
+            alt="Dra. Andreina Dawila sentada no sofá em fotografia profissional"
             className="journey-arch"
-            width={900}
-            height={1125}
+            width={1066}
+            height={1600}
           />
         </Reveal>
 

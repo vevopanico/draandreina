@@ -16,3 +16,6 @@
 - [x] Acrescentar etapas do atendimento, formulário de interesse e dúvidas frequentes da referência, preservando a estrutura.
 - [x] Verificar o envio ao WhatsApp, dúvidas, imagens e composição em celular, tablet e desktop.
 - [x] Integrar e verificar a seção Instagram com o perfil oficial @draandreinadawila.- [x] Redesenhar o site com padr�o luxury editorial: hero cinematogr�fico full-bleed, tipografia Cormorant Garamond, tokens HSL, anima��es Framer Motion, carross�is Embla e contraste AA em todos os breakpoints.
+
+- [ ] Distribuir as quatro fotos enviadas em espaços únicos, sem repetição.
+- [ ] Corrigir os erros atuais e verificar as fotos no celular e computador.

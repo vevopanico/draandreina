@@ -12,7 +12,7 @@ export function TestimonialsCarousel({ onOpen }: { onOpen: (index: number) => vo
     slidesToScroll: 1,
   });
   const [selected, setSelected] = useState(0);
-  const [snapCount, setSnapCount] = useState(testimonials.length);
+  const [snapCount, setSnapCount] = useState<number>(testimonials.length);
   const [paused, setPaused] = useState(false);
   const reduced = useReducedMotion();
 

@@ -45,10 +45,7 @@ import {
   mapUrl,
   whatsappUrl,
 } from "@/lib/clinic";
-import hero from "@/assets/andreina-editorial.jpg.asset.json";
-import heroMobile from "@/assets/andreina-mobile-960.webp.asset.json";
-import about from "@/assets/about.jpg.asset.json";
-import portrait from "@/assets/portrait.jpg.asset.json";
+import { clinicPhotos } from "@/lib/clinic-photos";
 import result from "@/assets/result.jpg.asset.json";
 import result2 from "@/assets/result2.jpg.asset.json";
 import result3 from "@/assets/result3.jpg.asset.json";
@@ -60,7 +57,6 @@ import result8 from "@/assets/result8.jpg.asset.json";
 import result9 from "@/assets/result9.jpg.asset.json";
 import result10 from "@/assets/result10.jpg.asset.json";
 import result11 from "@/assets/result11.jpg.asset.json";
-import fullface from "@/assets/fullface.jpg.asset.json";
 
 const pageDescription =
   "Odontologia estética em Sinop MT, harmonização facial em Sinop MT, facetas dentárias em Sinop e estética dental com a Dra. Andreina Dawila. Agende sua avaliação.";
@@ -100,8 +96,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      { rel: "preload", as: "image", href: hero.url, media: "(min-width: 1024px)" },
-      { rel: "preload", as: "image", href: heroMobile.url, media: "(max-width: 1023px)" },
+      { rel: "preload", as: "image", href: clinicPhotos.hero.url },
     ],
     scripts: [{ type: "application/ld+json", children: structuredData }],
   }),
@@ -308,7 +303,7 @@ function Index() {
             aria-label="Menu de navegação"
             initial={reduced ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={reduced ? undefined : { opacity: 0 }}
+            exit={{ opacity: 0 }}
             transition={{ duration: reduced ? 0 : 0.35, ease: editorialEase }}
           >
             <nav className="mobile-menu-nav" aria-label="Navegação móvel">
@@ -335,7 +330,7 @@ function Index() {
 
       <main>
         <section id="inicio" className="hero" aria-label="Dra. Andreina Dawila">
-          <HeroPhoto src={hero.url} mobileSrc={heroMobile.url} />
+          <HeroPhoto src={clinicPhotos.hero.url} />
           <div className="hero-scrim-ltr" aria-hidden="true" />
           <div className="hero-scrim-top" aria-hidden="true" />
           <div className="hero-scrim-bottom" aria-hidden="true" />
@@ -398,7 +393,7 @@ function Index() {
           <div className="shell about-grid">
             <Reveal>
               <ArchedParallax
-                src={about.url}
+                src={clinicPhotos.about.url}
                 alt="Dra. Andreina Dawila em retrato profissional"
                 className="about-arch"
                 width={900}
@@ -642,7 +637,7 @@ function Index() {
         <section id="agendamento" className="appointment" aria-labelledby="appointment-title">
           <picture>
             <img
-              src={fullface.url}
+              src={clinicPhotos.appointment.url}
               alt="Dra. Andreina Dawila no consultório em fotografia profissional"
               width={1600}
               height={1067}

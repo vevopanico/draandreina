@@ -50,18 +50,17 @@ export function TextReveal({
   );
 }
 
-export function HeroPhoto({ src, mobileSrc }: { src: string; mobileSrc: string }) {
+export function HeroPhoto({ src }: { src: string }) {
   const reduced = useReducedMotion();
   return (
     <div className="hero-media">
       <picture>
-        <source media="(min-width:1024px)" srcSet={src} />
         <motion.img
-          src={mobileSrc}
-          alt="Dra. Andreina Dawila em fotografia editorial no consultório"
+          src={src}
+          alt="Dra. Andreina Dawila sorrindo em retrato profissional"
           className="hero-image"
-          width={1600}
-          height={1067}
+          width={1080}
+          height={1080}
           decoding="async"
           fetchPriority="high"
           initial={reduced ? false : { opacity: 0, scale: 1.08 }}
@@ -132,7 +131,7 @@ export function ArchedParallax({
         className="arch-photo"
         loading="lazy"
         decoding="async"
-        style={desktop && !reduced ? { y } : undefined}
+        style={desktop && !reduced ? { y } : {}}
       />
     </div>
   );
