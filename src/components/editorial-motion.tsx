@@ -63,11 +63,10 @@ export function HeroPhoto({ src }: { src: string }) {
           height={1080}
           decoding="async"
           fetchPriority="high"
-          initial={reduced ? false : { opacity: 0, scale: 1.08 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={reduced ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
           transition={{
             opacity: { duration: reduced ? 0 : 1.1, ease: "easeOut" },
-            scale: { duration: reduced ? 0 : 8, ease: "easeOut" },
           }}
         />
       </picture>
