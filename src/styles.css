@@ -89,12 +89,12 @@
   --border-subtle: hsla(var(--hsl-graphite) / 0.12);
   --destructive: hsl(8 55% 48%);
   --overlay: hsla(var(--hsl-ink) / 0.94);
-  --hero-text-shadow: 0 1px 12px hsla(var(--hsl-ink) / 0.35);
+  --hero-text-shadow: 0 1px 12px hsla(var(--hsl-offwhite) / 0.85);
   --header-shadow: 0 2px 12px hsla(var(--hsl-ink) / 0.08);
-  --header-veil: linear-gradient(180deg, hsla(var(--hsl-ink) / 0.96), hsla(var(--hsl-ink) / 0.8) 65%, hsla(var(--hsl-ink) / 0));
-  --hero-lateral-veil: linear-gradient(90deg, hsla(var(--hsl-ink) / 0.94) 0%, hsla(var(--hsl-ink) / 0.84) 40%, hsla(var(--hsl-ink) / 0.7) 55%, hsla(var(--hsl-ink) / 0) 78%);
-  --hero-mobile-veil: linear-gradient(0deg, hsla(var(--hsl-ink) / 0.92) 0%, hsla(var(--hsl-ink) / 0.88) 28%, hsla(var(--hsl-ink) / 0.8) 56%, hsla(var(--hsl-ink) / 0.45) 62%, hsla(var(--hsl-ink) / 0) 68%);
-  --hero-glass: hsla(var(--hsl-ink) / 0.55);
+  --header-veil: linear-gradient(180deg, hsla(var(--hsl-offwhite) / 0.92), hsla(var(--hsl-offwhite) / 0.72) 65%, hsla(var(--hsl-offwhite) / 0));
+  --hero-lateral-veil: linear-gradient(90deg, hsla(var(--hsl-offwhite) / 0.95) 0%, hsla(var(--hsl-offwhite) / 0.88) 40%, hsla(var(--hsl-offwhite) / 0.74) 55%, hsla(var(--hsl-offwhite) / 0) 78%);
+  --hero-mobile-veil: linear-gradient(0deg, hsla(var(--hsl-offwhite) / 0.95) 0%, hsla(var(--hsl-offwhite) / 0.9) 28%, hsla(var(--hsl-offwhite) / 0.82) 56%, hsla(var(--hsl-offwhite) / 0.45) 62%, hsla(var(--hsl-offwhite) / 0) 68%);
+  --hero-glass: hsla(var(--hsl-offwhite) / 0.62);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --transition-ui: 300ms var(--ease);
@@ -364,7 +364,7 @@
   position: fixed;
   inset: 0 0 auto;
   z-index: 45;
-  color: var(--on-ink);
+  color: var(--foreground);
   border-bottom: 1px solid transparent;
   background: transparent;
   transition:
@@ -551,8 +551,8 @@
   height: 100svh;
   min-height: 640px;
   max-height: 1080px;
-  background: var(--ink);
-  color: var(--on-ink);
+  background: var(--background);
+  color: var(--foreground);
   overflow: hidden;
 }
 .hero-media {
@@ -618,7 +618,7 @@
   font-weight: 500;
   letter-spacing: 0.25em;
   text-transform: uppercase;
-  color: var(--on-ink);
+  color: var(--foreground);
   line-height: 1.5;
 }
 .hero-title {
@@ -627,7 +627,7 @@
   font-weight: 300;
   line-height: 1.03;
   letter-spacing: 0;
-  color: var(--on-ink);
+  color: var(--foreground);
 }
 .hero-title em {
   font-style: italic;
@@ -646,7 +646,7 @@
   max-width: 48ch;
   font-size: 1.125rem;
   line-height: 1.7;
-  color: var(--on-ink);
+  color: var(--foreground);
 }
 .hero-actions {
   display: flex;
@@ -663,7 +663,7 @@
   font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--on-ink);
+  color: var(--foreground);
   border-bottom: 1px solid hsla(var(--hsl-gold) / 0.55);
   padding-bottom: 4px;
   transition:
@@ -1880,7 +1880,7 @@
     font-weight: 500;
     letter-spacing: 0;
     margin-bottom: 12px;
-    color: var(--on-ink);
+    color: var(--foreground);
   }
   .hero-title {
     font-size: 34px;
@@ -1890,7 +1890,7 @@
   }
   .hero-title em {
     font-weight: 500;
-    color: var(--on-ink);
+    color: var(--foreground);
   }
   .hero-lead {
     display: block;
@@ -1898,7 +1898,7 @@
     font-weight: 400;
     line-height: 1.5;
     margin-top: 16px;
-    color: var(--on-ink);
+    color: var(--foreground);
   }
   .hero-actions {
     flex-direction: column;
@@ -1920,8 +1920,8 @@
   .hero-secondary-link {
     background: var(--hero-glass);
     backdrop-filter: blur(8px);
-    border: 1px solid var(--on-ink);
-    color: var(--on-ink);
+    border: 1px solid var(--ink);
+    color: var(--ink);
   }
   .header-inner {
     width: calc(100% - 40px);
@@ -1959,9 +1959,9 @@
     pointer-events: none;
     background: linear-gradient(
       180deg,
-      hsla(var(--hsl-ink) / 0) 60%,
-      hsla(var(--hsl-ink) / 0.55) 84%,
-      var(--ink) 100%
+      hsla(var(--hsl-offwhite) / 0) 60%,
+      hsla(var(--hsl-offwhite) / 0.62) 84%,
+      var(--background) 100%
     );
   }
   .hero-image {
