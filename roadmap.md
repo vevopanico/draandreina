@@ -22,3 +22,6 @@
 
 - [x] Corrigir contraste do topo e cabeçalho sem alterar textos, identidade ou fotos.
 - [x] Verificar rosto, botões e leitura em 360, 390 e 430px, incluindo altura de 640px, e desktop.
+
+- [x] Devolver tamanho cheio à foto do topo no celular de tela curta, sem cortes.
+- [x] Verificar foto, texto e botões em 360, 393 e 430px, tablet e desktop.

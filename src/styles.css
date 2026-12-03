@@ -1947,7 +1947,8 @@
     inset: auto;
     z-index: 0;
     width: 100%;
-    height: min(100vw, 52svh);
+    height: auto;
+    aspect-ratio: 1 / 1;
     flex-shrink: 0;
     overflow: hidden;
   }
@@ -2005,9 +2006,6 @@
   }
   .hero {
     padding-top: 64px;
-  }
-  .hero-media {
-    height: min(100vw, 44svh);
   }
   .hero-overlay {
     margin-top: -32px;
